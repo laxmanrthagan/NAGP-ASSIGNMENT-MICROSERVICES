@@ -1,0 +1,12 @@
+server:
+ port: ${PORT:8383}
+spring:
+  application:
+    name: notification-service
+eureka:
+  client:
+    registerWithEureka: true
+    fetchRegistry: true
+    serviceUrl:
+     defaultZone: http://localhost:6060/eureka/
+     

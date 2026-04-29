@@ -1,0 +1,59 @@
+server:
+ port: ${PORT:8080}
+spring:
+  application:
+    name: cloud-api-gateway
+  cloud: 
+   gateway:
+    routes: 
+     - id: bankAccountService
+       uri: http://localhost:8181/
+       predicates: 
+        - Path=/bank/**
+     - id: tradingAccountService
+       uri: http://localhost:8282/
+       predicates:
+        - Path=/trading/**
+     - id: notificationService
+       uri: http://localhost:8383/
+       predicates:
+        - Path=/notification/**
+     - id: stockExchangeService
+       uri: http://localhost:8484/
+       predicates:
+        - Path=/stock-exchange/**
+     - id: achTransferService
+       uri: http://localhost:8585/
+       predicates:
+        - Path=/stock-exchange/**
+     - id: stockOrderCommandService
+       uri: http://localhost:8888/
+       predicates:
+        - Path=/api/orders/**
+    discovery: 
+     locator:
+      enabled: true
+      lowerCaseServiceId: true
+   discovery:  
+    enabled: true
+     
+logging: 
+ level:
+  org:
+   springframework:
+    cloud: 
+     gateway: DEBUG
+  reactor: 
+   netty:
+    http:
+     client: DEBUG
+     
+eureka: 
+  client:
+    registerWithEureka: true
+    fetchRegistry: true
+    serviceUrl:
+     defaultZone: http://localhost:6060/eureka/
+  instance: 
+     preferIpAddress: true
+      

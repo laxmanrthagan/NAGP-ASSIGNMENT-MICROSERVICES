@@ -1,0 +1,32 @@
+server:
+ port: ${PORT:8282}
+spring:
+  application:
+    name: trading-account-service
+  datasource:
+   url: jdbc:h2:mem:trading-nagp-db
+   driver-class-name: org.h2.Driver
+   username: sa
+   password: password
+  jpa:
+   database-platform: org.hibernate.dialect.H2Dialect
+   hibernate:
+      ddl-auto: create-drop
+  h2:
+    console:
+     enabled: true
+     settings:
+        trace: true
+        web-allow-others: true
+eureka:
+  client:
+    registerWithEureka: true
+    fetchRegistry: true
+    serviceUrl:
+     defaultZone: http://localhost:6060/eureka/
+     
+jwt:
+ secret: nagarro
+ get: 
+  token:
+    uri: /authenticate
